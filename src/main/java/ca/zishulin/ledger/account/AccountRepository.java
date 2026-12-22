@@ -1,0 +1,12 @@
+package ca.zishulin.ledger.account;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface AccountRepository extends JpaRepository<Account, UUID> {
+    Optional<Account> findByAccountNumber(String accountNumber);
+
+    List<Account> findByOwnerIdOrderByCreatedAt(UUID ownerId);
+}
